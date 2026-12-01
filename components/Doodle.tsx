@@ -53,7 +53,7 @@ export default function Doodle({ src, className, duration = 7, delay = 0, flip }
             src={src}
             alt=""
             draggable={false}
-            className="w-full transition-transform duration-300 ease-out hover:-rotate-6 hover:scale-110"
+            className="sketch-boil w-full transition-transform duration-300 ease-out hover:-rotate-6 hover:scale-110"
           />
         </div>
       </div>

@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import ChatWindow from "@/components/ChatWindow";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import MatrixRain from "@/components/MatrixRain";
 import PostHogInit from "@/components/PostHogInit";
+import { SketchDefs } from "@/components/Sketch";
 import Tagline from "@/components/Tagline";
 import { I18nProvider } from "@/lib/i18n";
 
@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <I18nProvider>
       <PostHogInit />
-      <MatrixRain />
+      <SketchDefs />
       <div className="flex min-h-dvh flex-col">
         <Header allowAdult={allowAdult} onAllowAdultChange={handleAllowAdultChange} />
         <main className="flex flex-1 flex-col items-center justify-center px-3 pb-6 pt-2 sm:px-6">

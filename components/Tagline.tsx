@@ -9,7 +9,7 @@ export default function Tagline() {
     <div className="animate-fade-up relative mb-5" style={{ animationDelay: "0.15s" }}>
       <p className="max-w-xl text-balance text-center font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
         <span className="block">{t.tagline1}</span>
-        <span className="mt-1 block font-script text-3xl font-normal leading-snug text-lime sm:text-4xl">
+        <span className="mt-1 block whitespace-nowrap font-serif text-[clamp(1.35rem,5.6vw,2.6rem)] font-normal italic leading-[1.15] text-lime">
           {t.tagline2}
         </span>
       </p>
