@@ -5,6 +5,7 @@ import CelebrationPopup from "@/components/CelebrationPopup";
 import Doodle from "@/components/Doodle";
 import GameCard, { type RecommendedGame } from "@/components/GameCard";
 import SadPopup from "@/components/SadPopup";
+import { SketchLoader } from "@/components/Sketch";
 import { track } from "@/lib/analytics";
 import { localizeTag, useI18n } from "@/lib/i18n";
 import type { ChatTurn } from "@/lib/types";
@@ -182,7 +183,7 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
           delay={1.2}
         />
       <section
-        className={`relative flex w-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface shadow-[0_40px_100px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(207,233,78,0.04)] ${
+        className={`relative flex w-full flex-col overflow-hidden rounded-[22px] border border-line bg-surface shadow-[0_44px_90px_-28px_rgba(0,0,0,0.92),0_2px_1px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(243,239,226,0.07)] ${
           bouncing ? "animate-window-bounce" : ""
         }`}
         aria-label={t.windowTitle}
@@ -191,7 +192,7 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
         }}
       >
         {/* Chrome da janela */}
-        <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+        <div className="flex items-center gap-2 border-b border-line bg-surface-2/40 px-4 py-3">
           <button
             type="button"
             onClick={() => setSadOpen(true)}
@@ -204,18 +205,21 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
             onClick={() => setBouncing(true)}
             aria-label={t.btnMinimize}
             title={t.btnMinimize}
-            className="size-2.5 rounded-full bg-moss/80 transition-transform hover:scale-125 hover:bg-moss"
+            className="size-2.5 rounded-full bg-amber/85 transition-transform hover:scale-125 hover:bg-amber"
           />
           <button
             type="button"
             onClick={() => setMaximized((v) => !v)}
             aria-label={maximized ? t.btnRestore : t.btnMaximize}
             title={maximized ? t.btnRestore : t.btnMaximize}
-            className="size-2.5 rounded-full bg-lime/80 transition-transform hover:scale-125 hover:bg-lime"
+            className="size-2.5 rounded-full bg-lime-deep/90 transition-transform hover:scale-125 hover:bg-lime-deep"
           />
-          <p className="flex-1 text-center text-xs font-semibold tracking-wide text-ink-faint">
-            {t.windowTitle}
-          </p>
+          <div className="flex flex-1 items-center justify-center gap-1.5">
+            <span aria-hidden="true" className="font-display text-[11px] leading-none text-moss">
+              ✦
+            </span>
+            <p className="text-xs font-semibold tracking-wide text-ink-dim">{t.windowTitle}</p>
+          </div>
           <div className="flex w-[52px] justify-end">
             <button
               type="button"
@@ -322,12 +326,12 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
                       {msg.games.map((game, i) => (
                         <div
                           key={game.appid}
-                          className="animate-fade-up w-[76%] shrink-0 snap-center sm:w-auto"
+                          className="animate-deal-in w-[76%] shrink-0 snap-center sm:w-auto"
                           style={{
                             animationDelay: `${i * 0.35}s`,
-                            animationDuration: "0.65s",
-                            // Ease-in acentuado: o card chega devagar antes de assentar
-                            animationTimingFunction: "cubic-bezier(0.55, 0.06, 0.35, 1)",
+                            animationDuration: "0.7s",
+                            // Overshoot leve: a carta "assenta" como largada na mesa
+                            animationTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
                           }}
                         >
                           <GameCard
@@ -419,10 +423,17 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
                                   from: "expanded",
                                 });
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3.5 py-1.5 text-xs font-bold text-bg transition-transform hover:-translate-y-0.5 hover:bg-lime-deep"
+                              className="btn-sheen group/steam inline-flex items-center gap-1.5 rounded-full bg-lime px-3.5 py-1.5 text-xs font-bold text-bg transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-lime-deep active:scale-95"
                             >
                               {t.viewOnSteam}
-                              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                              <svg
+                                width="10"
+                                height="10"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                aria-hidden="true"
+                                className="transition-transform duration-300 ease-out group-hover/steam:-translate-y-0.5 group-hover/steam:translate-x-0.5"
+                              >
                                 <path
                                   d="M2 10L10 2M10 2H4M10 2V8"
                                   stroke="currentColor"
@@ -459,7 +470,7 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
                       <button
                         type="button"
                         onClick={() => handleUseful(msg.id)}
-                        className="rounded-full border border-lime px-3.5 py-1.5 text-xs font-bold text-lime transition-colors hover:bg-lime hover:text-bg"
+                        className="btn-sheen rounded-full border border-lime px-3.5 py-1.5 text-xs font-bold text-lime transition duration-200 hover:-translate-y-0.5 hover:bg-lime hover:text-bg active:scale-95"
                       >
                         ✓ {t.ctaUseful}
                       </button>
@@ -487,15 +498,7 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
         {loading && (
           <BotRow>
             <div className="flex items-center gap-2 text-sm text-ink-faint">
-              <span className="flex gap-1" aria-hidden="true">
-                {[0, 1, 2].map((i) => (
-                  <span
-                    key={i}
-                    className="animate-dot size-1.5 rounded-full bg-moss"
-                    style={{ animationDelay: `${i * 0.15}s` }}
-                  />
-                ))}
-              </span>
+              <SketchLoader className="text-moss" />
               {t.thinking}
             </div>
           </BotRow>
@@ -514,7 +517,7 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
                 key={s}
                 type="button"
                 onClick={() => send(s)}
-                className="rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-ink-dim transition-colors hover:border-lime hover:text-lime"
+                className="rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-ink-dim transition duration-200 hover:-translate-y-0.5 hover:border-lime hover:text-lime active:scale-95"
               >
                 {s}
               </button>
@@ -539,9 +542,16 @@ export default function ChatWindow({ allowAdult }: { allowAdult: boolean }) {
           type="submit"
           disabled={!input.trim() || loading || limitReached}
           aria-label={t.send}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-lime text-bg transition-transform hover:-translate-y-0.5 hover:bg-lime-deep disabled:translate-y-0 disabled:opacity-40"
+          className="btn-sheen group/send flex size-11 shrink-0 items-center justify-center rounded-full bg-lime text-bg transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-lime-deep active:scale-90 disabled:translate-y-0 disabled:opacity-40"
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            className="transition-transform duration-300 ease-out group-hover/send:-translate-y-1 group-active/send:translate-y-0"
+          >
             <path
               d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5"
               stroke="currentColor"
