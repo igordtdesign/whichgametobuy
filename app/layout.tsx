@@ -20,7 +20,19 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Resolve a URL pública do site pra montar og:image/canonical como links
+// absolutos. Sem isso o Next cai em http://localhost:3000 e a prévia (OG) não
+// carrega quando o link é compartilhado fora do dev.
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  // Variáveis que a Vercel injeta automaticamente:
+  if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL)
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return "http://localhost:3000";
+}
+
+const SITE_URL = resolveSiteUrl();
 const TITLE = "WhichGameToBuy — ache seu próximo jogo conversando";
 const DESCRIPTION =
   "Descreve o clima, o tempo que você tem e os gêneros que ama ou odeia. A WhichGameToBuy vasculha a Steam e devolve recomendações honestas, com o motivo de cada escolha.";
